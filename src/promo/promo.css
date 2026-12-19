@@ -1,0 +1,348 @@
+/* 宣传片期间自动隐藏常规交互面板 */
+body.promo-active .glass-panel,
+body.promo-active .view-dock,
+body.promo-active .interaction-hint {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+}
+
+.glass-panel,
+.view-dock,
+.interaction-hint {
+  transition: opacity 0.45s ease, transform 0.45s ease, background 0.3s ease;
+}
+
+.promo-launch-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(130, 212, 255, 0.26));
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.26);
+  transition: all 0.2s ease;
+}
+
+.promo-launch-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(130, 212, 255, 0.4));
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+}
+
+.promo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI',
+    sans-serif;
+}
+
+.promo-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.promo-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 48%, rgba(0, 0, 0, 0.46) 100%);
+  pointer-events: none;
+}
+
+.promo-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7vh;
+  max-height: 68px;
+  background: #000000;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 4;
+}
+
+.promo-bar.top {
+  top: 0;
+  transform: translateY(-100%);
+}
+
+.promo-bar.bottom {
+  bottom: 0;
+  transform: translateY(100%);
+}
+
+.promo-overlay.active .promo-bar {
+  transform: translateY(0);
+}
+
+.promo-progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: rgba(255, 255, 255, 0.14);
+  z-index: 10;
+}
+
+.promo-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #a8dcff, #ffffff);
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.45);
+}
+
+.promo-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 杂志级非对称排版舞台 */
+.promo-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.promo-caption {
+  position: absolute;
+  max-width: 42vw;
+  color: #ffffff;
+  opacity: 0;
+  white-space: pre-line;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+  transition: opacity 0.14s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.38);
+}
+
+.promo-caption.show {
+  opacity: 1;
+}
+
+.promo-caption .eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(220, 238, 255, 0.84);
+  margin-bottom: 12px;
+}
+
+.promo-caption .headline {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.promo-caption .subline {
+  margin-top: 14px;
+  font-weight: 300;
+  font-size: clamp(16px, 1.9vw, 26px);
+  letter-spacing: -0.01em;
+  color: rgba(240, 246, 255, 0.86);
+}
+
+/* 左三分之一分栏 */
+.promo-caption.variant-left {
+  left: 7vw;
+  top: 50%;
+  transform: translateY(-50%) translateX(-16px);
+  text-align: left;
+}
+.promo-caption.variant-left.show {
+  transform: translateY(-50%) translateX(0);
+}
+.promo-caption.variant-left .headline {
+  font-size: clamp(44px, 6.2vw, 96px);
+}
+
+/* 右三分之一分栏 */
+.promo-caption.variant-right {
+  right: 7vw;
+  top: 50%;
+  transform: translateY(-50%) translateX(16px);
+  text-align: right;
+}
+.promo-caption.variant-right.show {
+  transform: translateY(-50%) translateX(0);
+}
+.promo-caption.variant-right .headline {
+  font-size: clamp(40px, 5.4vw, 82px);
+}
+
+/* 精致角落标 */
+.promo-caption.variant-top-left {
+  left: 6vw;
+  top: 12vh;
+  text-align: left;
+  transform: translateY(-10px);
+}
+.promo-caption.variant-top-left.show {
+  transform: translateY(0);
+}
+.promo-caption.variant-top-left .headline {
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 600;
+}
+
+.promo-caption.variant-bottom-left {
+  left: 6vw;
+  bottom: 12vh;
+  text-align: left;
+  transform: translateY(10px);
+}
+.promo-caption.variant-bottom-left.show {
+  transform: translateY(0);
+}
+.promo-caption.variant-bottom-left .headline {
+  font-size: clamp(28px, 3.4vw, 50px);
+  font-weight: 600;
+}
+
+.promo-caption.variant-bottom-right {
+  right: 6vw;
+  bottom: 12vh;
+  text-align: right;
+  transform: translateY(10px);
+}
+.promo-caption.variant-bottom-right.show {
+  transform: translateY(0);
+}
+.promo-caption.variant-bottom-right .headline {
+  font-size: clamp(28px, 3.4vw, 48px);
+  font-weight: 600;
+}
+
+/* 海报级收尾 */
+.promo-caption.variant-finale {
+  right: 7.5vw;
+  top: 50%;
+  transform: translateY(-50%) scale(1.04);
+  text-align: right;
+}
+.promo-caption.variant-finale.show {
+  transform: translateY(-50%) scale(1);
+}
+.promo-caption.variant-finale .headline {
+  font-size: clamp(54px, 7.6vw, 114px);
+  background: linear-gradient(180deg, #ffffff 20%, #d0ecff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.promo-caption.dark-text {
+  color: #0d121a;
+  text-shadow: 0 8px 30px rgba(255, 255, 255, 0.5);
+}
+.promo-caption.dark-text .eyebrow,
+.promo-caption.dark-text .subline {
+  color: rgba(18, 26, 38, 0.78);
+}
+
+.promo-hud {
+  position: absolute;
+  top: 15px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 12;
+  pointer-events: auto;
+}
+
+.promo-time {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.72);
+  margin-right: 4px;
+}
+
+.promo-pill-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(16, 20, 30, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.promo-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.promo-end-actions {
+  position: absolute;
+  bottom: 9.8vh;
+  right: 7.5vw;
+  display: flex;
+  gap: 12px;
+  z-index: 12;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.promo-end-actions.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.promo-end-btn {
+  padding: 11px 24px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.promo-end-btn.primary {
+  background: #ffffff;
+  color: #0b0f17;
+}
+.promo-end-btn.secondary {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  backdrop-filter: blur(14px);
+}
+
+/* 离线导出纯净模式 */
+body.export-mode .promo-hud,
+body.export-mode .promo-end-actions,
+body.export-mode .glass-panel,
+body.export-mode .view-dock,
+body.export-mode .interaction-hint {
+  display: none !important;
+}
+
+body.export-mode .promo-overlay,
+body.export-mode .promo-bar,
+body.export-mode .promo-caption {
+  transition: none !important;
+}

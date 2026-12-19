@@ -1,0 +1,24 @@
+{
+  "name": "kk-phone-glass-3d",
+  "private": false,
+  "version": "1.0.0",
+  "description": "Interactive transparent crystal glass concept phone (KK Phone) built with Three.js, TypeScript, Vite, and a 2K 60fps offline video rendering pipeline.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "render:showcase": "node scripts/render-reel.mjs",
+    "render:keynote": "node scripts/render-video.mjs"
+  },
+  "dependencies": {
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.175.0",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.6"
+  }
+}

@@ -1,0 +1,419 @@
+/* 两幕式旗舰宣传片（前 12s 工业设计 · 后 12s 真实系统 OS 主页快闪 + 精炼通话 + 收尾）样式层 */
+.reel-launch-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(112, 148, 255, 0.6);
+  background: linear-gradient(135deg, rgba(45, 85, 255, 0.72), rgba(24, 48, 178, 0.78));
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+}
+
+.reel-launch-btn:hover {
+  background: linear-gradient(135deg, rgba(64, 102, 255, 0.9), rgba(34, 62, 200, 0.9));
+  transform: translateY(-1px);
+}
+
+.reel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.reel-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+body.reel-active .glass-panel,
+body.reel-active .view-dock,
+body.reel-active .interaction-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 顶部极简章节点徽标 */
+.reel-chapter-pill {
+  position: absolute;
+  top: 4.5vh;
+  left: 5vw;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  z-index: 8;
+  transition: opacity 0.2s ease;
+}
+
+.reel-chapter-pill.light {
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.reel-chapter-pill.dark {
+  color: rgba(11, 16, 26, 0.88);
+  background: rgba(11, 16, 26, 0.06);
+  border: 1px solid rgba(11, 16, 26, 0.14);
+}
+
+/* 杂志级工业设计 & OS 快闪旁注标签 */
+.reel-copy-tag {
+  position: absolute;
+  opacity: 0;
+  z-index: 6;
+  max-width: 36vw;
+  pointer-events: none;
+}
+
+.reel-copy-tag.pos-left {
+  left: 7vw;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: left;
+}
+
+.reel-copy-tag.pos-right {
+  right: 7vw;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: right;
+}
+
+.reel-copy-tag.pos-top-left {
+  left: 7vw;
+  top: 16vh;
+  text-align: left;
+}
+
+.reel-copy-tag.pos-bottom-left {
+  left: 7vw;
+  bottom: 12vh;
+  text-align: left;
+}
+
+.reel-copy-tag.theme-light {
+  color: #ffffff;
+}
+
+.reel-copy-tag.theme-light .eyebrow {
+  color: #79a6ff;
+}
+
+.reel-copy-tag.theme-light .sub {
+  color: rgba(226, 236, 252, 0.76);
+}
+
+.reel-copy-tag.theme-dark {
+  color: #0b0d12;
+}
+
+.reel-copy-tag.theme-dark .eyebrow {
+  color: #2d55ff;
+}
+
+.reel-copy-tag.theme-dark .sub {
+  color: rgba(15, 22, 34, 0.68);
+}
+
+.reel-copy-tag .eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.reel-copy-tag .title {
+  font-size: clamp(42px, 5vw, 82px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  white-space: pre-line;
+}
+
+.reel-copy-tag .sub {
+  margin-top: 14px;
+  font-size: clamp(18px, 1.8vw, 27px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* 纯色遮罩 */
+.reel-solid-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: 1;
+}
+
+/* 巨幅上下反向滚动纯白字母跑马灯 */
+.reel-marquee-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+  padding: 2vh 0;
+}
+
+.reel-marquee-row {
+  white-space: nowrap;
+  font-size: clamp(78px, 10.6vw, 158px);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 8px 34px rgba(4, 14, 58, 0.42);
+  will-change: transform;
+}
+
+/* 镜 7 中段左右对称巨幅英文描述：NEXT-GEN | [3D KK Phone] | PHONE */
+.reel-hero-split {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24vw;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+}
+
+.reel-hero-word {
+  flex: 1;
+  font-size: clamp(68px, 7.6vw, 142px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 12px 42px rgba(4, 14, 64, 0.52);
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.reel-hero-word.left {
+  text-align: right;
+}
+
+.reel-hero-word.right {
+  text-align: left;
+}
+
+/* 居中蓝标 KK 徽标 */
+.reel-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 108px;
+  height: 108px;
+  border-radius: 28px;
+  background: #2d55ff;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  box-shadow: 0 18px 46px rgba(45, 85, 255, 0.36);
+  opacity: 0;
+  z-index: 6;
+}
+
+/* 白底 KK | 词轮展示 */
+.reel-triptych {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 3.8vw, 68px);
+  opacity: 0;
+  z-index: 6;
+}
+
+.reel-triptych-brand {
+  font-size: clamp(36px, 3.8vw, 60px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #0b0d12;
+}
+
+.reel-triptych-badge {
+  width: clamp(98px, 9.8vw, 158px);
+  height: clamp(98px, 9.8vw, 158px);
+  border-radius: 28%;
+  background: #2d55ff;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(38px, 4.2vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  box-shadow: 0 20px 44px rgba(45, 85, 255, 0.28);
+}
+
+.reel-triptych-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: clamp(28px, 3vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: rgba(15, 20, 30, 0.3);
+}
+
+.reel-triptych-list .on {
+  color: #0b0d12;
+  font-weight: 700;
+}
+
+/* 电光蓝垂直滚词轮盘 */
+.reel-wheel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  z-index: 6;
+  color: #ffffff;
+  font-size: clamp(34px, 4vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.reel-wheel-item {
+  opacity: 0.3;
+}
+
+.reel-wheel-item.mid {
+  opacity: 1;
+  font-weight: 800;
+  font-size: clamp(46px, 5.2vw, 84px);
+}
+
+/* 黑底打字机收尾 */
+.reel-typewriter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #0d0f13;
+  opacity: 0;
+  z-index: 7;
+}
+
+.reel-tw-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 2vw, 34px);
+}
+
+.reel-tw-mark {
+  width: clamp(62px, 5.6vw, 92px);
+  height: clamp(62px, 5.6vw, 92px);
+  border-radius: 26%;
+  background: #2d55ff;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(24px, 2.3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  box-shadow: 0 18px 46px rgba(45, 85, 255, 0.32);
+}
+
+.reel-tw-text {
+  font-size: clamp(48px, 6vw, 98px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.reel-tw-cursor {
+  display: inline-block;
+  width: clamp(5px, 0.38vw, 8px);
+  height: clamp(48px, 5.8vw, 90px);
+  background: #4e73ff;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.reel-tw-sub {
+  font-size: clamp(14px, 1.3vw, 20px);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(210, 224, 248, 0.56);
+  opacity: 0;
+}
+
+/* 顶部极简控件（非导出模式下可见） */
+.reel-hud {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  display: flex;
+  gap: 8px;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.reel-end-actions {
+  position: absolute;
+  bottom: 9vh;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reel-end-actions.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.reel-export .reel-hud,
+body.reel-export .reel-end-actions,
+body.reel-export .glass-panel,
+body.reel-export .view-dock,
+body.reel-export .interaction-hint {
+  display: none !important;
+}
